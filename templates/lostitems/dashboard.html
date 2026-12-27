@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Lost Reports | TraceNest{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">PERSONAL DASHBOARD</p><h1>My lost-item reports</h1>
+    <p>Track the items you have reported as missing.</p></div>
+    <a class="primary link-button" href="{% url 'create_lost_report' %}">+ Report lost item</a>
+</div>
+{% if reports %}
+<div class="report-list">
+    {% for report in reports %}
+    <article class="report-card">
+        <div>
+            <span class="reference">{{ report.reference }}</span>
+            <h2><a href="{% url 'lost_item_detail' report.pk %}">{{ report.item_name }}</a></h2>
+            <p>{{ report.category.name }} · Last seen {{ report.last_seen_date|date:"d M Y" }}</p>
+            <p class="muted">{{ report.approximate_location }}</p>
+        </div>
+        <span class="status">{{ report.get_status_display }}</span>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty panel">
+    <h2>No lost-item reports yet</h2>
+    <p>Submit a report to start tracking a missing item.</p>
+    <a class="primary link-button" href="{% url 'create_lost_report' %}">Create your first report</a>
+</div>
+{% endif %}
+{% endblock %}

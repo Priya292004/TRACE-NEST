@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ report.reference }} | TraceNest{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'dashboard' %}">← Back to my reports</a>
+<section class="panel detail-panel">
+    <div class="page-heading">
+        <div><p class="eyebrow">REPORT REFERENCE</p><h1>{{ report.reference }}</h1>
+        <p class="muted">Submitted {{ report.submitted_at|date:"d M Y, h:i A" }}</p></div>
+        <span class="status">{{ report.get_status_display }}</span>
+    </div>
+    {% if report.photograph %}
+        <img class="item-photo" src="{{ report.photograph.url }}" alt="Photograph of {{ report.item_name }}">
+    {% endif %}
+    <dl class="details">
+        <dt>Item name</dt><dd>{{ report.item_name }}</dd>
+        <dt>Category</dt><dd>{{ report.category.name }}</dd>
+        <dt>Description</dt><dd>{{ report.description|linebreaksbr }}</dd>
+        <dt>Date last seen</dt><dd>{{ report.last_seen_date|date:"d M Y" }}</dd>
+        <dt>Approximate location</dt><dd>{{ report.approximate_location }}</dd>
+        <dt>Distinguishing features</dt><dd>{{ report.distinguishing_features|default:"Not provided"|linebreaksbr }}</dd>
+        <dt>Current status</dt><dd>{{ report.get_status_display }}</dd>
+    </dl>
+    {% if report.is_editable %}
+        <a class="primary link-button" href="{% url 'edit_lost_report' report.pk %}">Edit report</a>
+    {% else %}
+        <p class="hint">This report is no longer editable because its status is not active.</p>
+    {% endif %}
+</section>
+{% endblock %}
