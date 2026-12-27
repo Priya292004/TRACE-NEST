@@ -5,3 +5,5 @@ git pull
 git add .
 git commit -m "changes done"
 git push
+
+python manage.py runserver
